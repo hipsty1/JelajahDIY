@@ -1,0 +1,53 @@
+id,name,category,subcategory,address,district,latitude,longitude,source,sourceUrl,lastVerified,verificationStatus
+health-yogya-001,RSUD Kota Yogyakarta,health,Rumah Sakit,"Jl. Wirosaban No.1, Sorosutan, Umbulharjo, Kota Yogyakarta",Kota Yogyakarta,-7.82716,110.380297,Pemkot Yogyakarta & Referensi Geospasial,https://rumahsakitjogja.jogjakota.go.id,2026-12-02,verified
+health-yogya-002,RS Panti Rapih,health,Rumah Sakit,"Jl. Cik Di Tiro No.30, Terban, Gondokusuman, Kota Yogyakarta",Kota Yogyakarta,-7.77685,110.37635,Referensi Geospasial & Peta Resmi,https://pantirapih.or.id,2026-12-02,verified
+health-yogya-003,RS Bethesda Yogyakarta,health,Rumah Sakit,"Jl. Jend. Sudirman No.70, Kotabaru, Gondokusuman, Kota Yogyakarta",Kota Yogyakarta,-7.783056,110.378056,Referensi Geospasial DIY,https://bethesda.or.id,2026-12-02,verified
+health-yogya-004,RS PKU Muhammadiyah Yogyakarta,health,Rumah Sakit,"Jl. KH. Ahmad Dahlan No.20, Ngupasan, Gondomanan, Kota Yogyakarta",Kota Yogyakarta,-7.801111,110.362222,Referensi Geospasial DIY,https://rspkujogja.com,2026-12-02,verified
+health-yogya-005,Puskesmas Gondokusuman I,health,Puskesmas,"Jl. Tunjung No.1, Baciro, Gondokusuman, Kota Yogyakarta",Kota Yogyakarta,-7.79375,110.38075,Dinkes Kota Yogyakarta,,2026-12-02,verified
+transport-yogya-001,Stasiun Yogyakarta (Tugu),transport,Stasiun Kereta Api,"Jl. Pasar Kembang, Sosromenduran, Gedongtengen, Kota Yogyakarta",Kota Yogyakarta,-7.78925,110.36347,PT KAI Daop 6 Yogyakarta,https://www.kai.id,2026-12-02,verified
+transport-yogya-002,Stasiun Lempuyangan,transport,Stasiun Kereta Api,"Jl. Lempuyangan No.1, Bausasran, Danurejan, Kota Yogyakarta",Kota Yogyakarta,-7.7901,110.3753,PT KAI Daop 6 Yogyakarta,https://www.kai.id,2026-12-02,verified
+transport-yogya-003,Terminal Giwangan,transport,Terminal Bus Tipe A,"Jl. Imogiri Timur, Giwangan, Umbulharjo, Kota Yogyakarta",Kota Yogyakarta,-7.8349,110.3923,Kemenhub RI & Dishub Kota Yogyakarta,https://hubdat.dephub.go.id,2026-12-02,verified
+transport-yogya-004,Terminal & Taman Parkir Ngabean,transport,Terminal & Halte Trans Jogja,"Jl. KH. Wahid Hasyim, Notoprajan, Ngampilan, Kota Yogyakarta",Kota Yogyakarta,-7.80114,110.35624,Dishub Kota Yogyakarta,,2026-12-02,verified
+space-yogya-001,Alun-Alun Utara Yogyakarta,public-space,Alun-Alun,"Jl. Alun-Alun Utara, Prawirodirjan, Gondomanan, Kota Yogyakarta",Kota Yogyakarta,-7.8037,110.3642,Referensi Geospasial DIY,,2026-12-02,verified
+space-yogya-002,Taman Pintar Yogyakarta,public-space,Taman Edukasi Publik,"Jl. Panembahan Senopati No.1-3, Ngupasan, Gondomanan, Kota Yogyakarta",Kota Yogyakarta,-7.8005,110.3675,Pemkot Yogyakarta,https://tamanpintar.co.id,2026-12-02,verified
+space-yogya-003,Alun-Alun Kidul Yogyakarta,public-space,Alun-Alun,"Jl. Alun-Alun Kidul, Patehan, Kraton, Kota Yogyakarta",Kota Yogyakarta,-7.812372,110.362619,Referensi Geospasial DIY,,2026-12-02,verified
+space-yogya-004,Titik Nol Kilometer Yogyakarta,public-space,Ruang Terbuka Publik,"Jl. Pangurakan No.1, Ngupasan, Gondomanan, Kota Yogyakarta",Kota Yogyakarta,-7.801389,110.364444,Pemda DIY,,2026-12-02,verified
+space-yogya-005,Kawasan Taman Sari Yogyakarta,public-space,Ruang Publik & Cagar Budaya,"Jl. Taman, Patehan, Kraton, Kota Yogyakarta",Kota Yogyakarta,-7.810151,110.358946,Referensi Geospasial DIY,,2026-12-02,verified
+health-sleman-001,RSUP Dr. Sardjito,health,Rumah Sakit,"Jl. Kesehatan No.1, Sekip, Sinduadi, Mlati, Sleman",Sleman,-7.76858,110.37342,Kemenkes RI & Referensi Geospasial,https://sardjito.co.id,2026-12-02,verified
+health-sleman-002,RSUD Sleman,health,Rumah Sakit,"Jl. Bhayangkara No.48, Triharjo, Sleman",Sleman,-7.686879,110.341898,Pemkab Sleman,https://rsudsleman.slemankab.go.id,2026-12-02,verified
+health-sleman-003,RS Akademik UGM,health,Rumah Sakit,"Jl. Kabupaten (Ring Road Utara), Kronggahan, Trihanggo, Gamping, Sleman",Sleman,-7.743825,110.350286,Universitas Gadjah Mada,https://rsa.ugm.ac.id,2026-12-02,verified
+health-sleman-004,RS JIH Yogyakarta,health,Rumah Sakit,"Jl. Ring Road Utara No.160, Condongcatur, Depok, Sleman",Sleman,-7.7552,110.3995,Referensi Geospasial DIY,https://rs-jih.co.id,2026-12-02,verified
+health-sleman-005,RSUD Prambanan,health,Rumah Sakit,"Jl. Raya Piyungan - Prambanan KM 7, Bokoharjo, Prambanan, Sleman",Sleman,-7.8226,110.4795,Pemkab Sleman,https://rsudprambanan.slemankab.go.id,2026-12-02,verified
+transport-sleman-001,Terminal Jombor,transport,Terminal Bus,"Jl. Magelang KM 8, Sinduadi, Mlati, Sleman",Sleman,-7.7474,110.361,Dishub DIY,,2026-12-02,verified
+transport-sleman-002,Stasiun Maguwo,transport,Stasiun Kereta Api,"Jl. Raya Solo KM 9, Maguwoharjo, Depok, Sleman",Sleman,-7.784968,110.43677,PT KAI Daop 6 Yogyakarta,https://www.kai.id,2026-12-02,verified
+transport-sleman-003,Bandar Udara Adisutjipto,transport,Bandar Udara,"Jl. Raya Solo KM 9, Maguwoharjo, Depok, Sleman",Sleman,-7.788056,110.431667,InJourney Airports,,2026-12-02,verified
+transport-sleman-004,Terminal Condongcatur,transport,Terminal & Halte Trans Jogja,"Jl. Anggajaya, Condongcatur, Depok, Sleman",Sleman,-7.756667,110.395556,Dishub DIY,,2026-12-02,verified
+transport-sleman-005,Stasiun Patukan,transport,Stasiun Kereta Api,"Ambarketawang, Gamping, Sleman",Sleman,-7.79028,110.32028,PT KAI Daop 6 Yogyakarta,https://www.kai.id,2026-12-02,verified
+transport-sleman-006,Stasiun Rewulu,transport,Stasiun Kereta Api,"Argomulyo, Sedayu, Bantul / Godean, Sleman",Sleman,-7.796015,110.284187,PT KAI Daop 6 Yogyakarta,https://www.kai.id,2026-12-02,verified
+space-sleman-001,Taman Denggung Sleman,public-space,Taman Kota,"Jl. Magelang KM 10, Tridadi, Sleman",Sleman,-7.7208,110.361,Pemkab Sleman,,2026-12-02,verified
+space-sleman-002,Embung Tambakboyo,public-space,Embung & Ruang Terbuka Publik,"Wedomartani, Ngemplak / Condongcatur, Depok, Sleman",Sleman,-7.755096,110.414316,BBWS Serayu Opak & Pemkab Sleman,,2026-12-02,verified
+space-sleman-003,Taman Tebing Breksi,public-space,Taman Wisata Publik,"Dusun Groyokan, Sambirejo, Prambanan, Sleman",Sleman,-7.781668,110.504588,Pemkab Sleman,,2026-12-02,verified
+health-bantul-001,RSUD Panembahan Senopati,health,Rumah Sakit,"Jl. Dr. Wahidin Sudiro Husodo, Trirenggo, Bantul",Bantul,-7.892222,110.337778,Pemkab Bantul,https://rsudps.bantulkab.go.id,2026-12-02,verified
+health-bantul-002,RS PKU Muhammadiyah Bantul,health,Rumah Sakit,"Jl. Jenderal Sudirman No.124, Nyangkringan, Bantul",Bantul,-7.886934,110.330323,Satu Data Bantul,https://pkubantul.com,2026-12-02,verified
+health-bantul-003,RSPAU Dr. S. Hardjolukito,health,Rumah Sakit,"Jl. Raya Janti Blok O, Banguntapan, Bantul",Bantul,-7.796944,110.411389,TNI AU & Referensi Geospasial,,2026-12-02,verified
+health-bantul-004,RS Universitas Islam Indonesia,health,Rumah Sakit,"Jl. Srandakan KM 5.5, Wijirejo, Pandak, Bantul",Bantul,-7.897976,110.300281,Referensi Geospasial DIY,https://rsuii.co.id,2026-12-02,verified
+transport-bantul-001,Terminal Palbapang,transport,Terminal Bus,"Jl. Srandakan No.52A, Dagaran, Palbapang, Bantul",Bantul,-7.9052,110.3196,Dishub Kabupaten Bantul,,2026-12-02,verified
+space-bantul-001,Alun-Alun Paseban Bantul,public-space,Alun-Alun,"Jl. Jenderal Sudirman, Trirenggo, Bantul",Bantul,-7.887762,110.327358,Pemkab Bantul,,2026-12-02,verified
+space-bantul-002,Stadion Sultan Agung,public-space,Stadion & Ruang Olahraga Publik,"Pacar, Timbulharjo, Sewon, Bantul",Bantul,-7.87525,110.380389,Pemkab Bantul,,2026-12-02,verified
+space-bantul-003,Pasar Seni Gabusan,public-space,Ruang Publik & Sentra Seni,"Jl. Parangtritis KM 9.5, Timbulharjo, Sewon, Bantul",Bantul,-7.876944,110.350278,Pemkab Bantul,,2026-12-02,verified
+space-bantul-004,Kawasan Pantai Parangtritis,public-space,Ruang Terbuka Publik Pesisir,"Desa Parangtritis, Kretek, Bantul",Bantul,-8.025399,110.328771,Pemkab Bantul,,2026-12-02,verified
+health-kp-001,RSUD Wates,health,Rumah Sakit,"Jl. Tentara Pelajar KM 1 No.5, Beji, Wates, Kulon Progo",Kulon Progo,-7.860783,110.146497,Pemkab Kulon Progo,https://rsud.kulonprogokab.go.id,2026-12-02,verified
+health-kp-002,RSUD Nyi Ageng Serang,health,Rumah Sakit,"Jl. Sentolo - Nanggulan, Banguncipto, Sentolo, Kulon Progo",Kulon Progo,-7.8329,110.2181,Pemkab Kulon Progo,,2026-12-02,verified
+transport-kp-001,Bandara Internasional Yogyakarta (YIA),transport,Bandar Udara,"Jl. Nasional III, Palihan, Temon, Kulon Progo",Kulon Progo,-7.90746,110.05448,InJourney Airports,https://yogyakarta-airport.co.id,2026-12-02,verified
+transport-kp-002,Stasiun Bandara YIA,transport,Stasiun Kereta Api Bandara,"Kawasan Bandara YIA, Palihan, Temon, Kulon Progo",Kulon Progo,-7.897667,110.061722,PT KAI Bandara,,2026-12-02,verified
+transport-kp-003,Stasiun Wates,transport,Stasiun Kereta Api,"Jl. Stasiun, Wates, Kulon Progo",Kulon Progo,-7.8594,110.1579,PT KAI Daop 6 Yogyakarta,https://www.kai.id,2026-12-02,verified
+transport-kp-004,Stasiun Sentolo,transport,Stasiun Kereta Api,"Jl. Raya Sentolo, Sentolo, Kulon Progo",Kulon Progo,-7.833438,110.220061,PT KAI Daop 6 Yogyakarta,https://www.kai.id,2026-12-02,verified
+transport-kp-005,Stasiun Kedundang,transport,Stasiun Kereta Api,"Kulur, Temon, Kulon Progo",Kulon Progo,-7.876667,110.102222,PT KAI Daop 6 Yogyakarta,https://www.kai.id,2026-12-02,verified
+space-kp-001,Alun-Alun Wates,public-space,Alun-Alun,"Jl. Bhayangkara, Terbah, Wates, Kulon Progo",Kulon Progo,-7.8582,110.15861,Pemkab Kulon Progo,,2026-12-02,verified
+space-kp-002,Waduk Sermo,public-space,Waduk & Ruang Terbuka Publik,"Hargowilis, Kokap, Kulon Progo",Kulon Progo,-7.82136,110.11951,BBWS Serayu Opak & Pemkab Kulon Progo,,2026-12-02,verified
+health-gk-001,RSUD Wonosari,health,Rumah Sakit,"Jl. Taman Bakti No.6, Purbosari, Wonosari, Gunungkidul",Gunungkidul,-7.96194,110.60361,Pemkab Gunungkidul,https://rsudwonosari.gunungkidulkab.go.id,2026-12-02,verified
+health-gk-002,RS Panti Rahayu Kelor,health,Rumah Sakit,"Dusun Sudimoro, Kelor, Karangmojo, Gunungkidul",Gunungkidul,-7.955833,110.657778,Referensi Geospasial DIY,https://pantirahayu.or.id,2026-12-02,verified
+transport-gk-001,Terminal Dhaksinarga Wonosari,transport,Terminal Bus Tipe A,"Jl. Ir. Darmakun Darmokusumo, Selang, Wonosari, Gunungkidul",Gunungkidul,-7.9668,110.6187,Kemenhub RI,https://hubdat.dephub.go.id,2026-12-02,verified
+space-gk-001,Alun-Alun Wonosari,public-space,Alun-Alun,"Jl. Brigjen Katamso, Kepek, Wonosari, Gunungkidul",Gunungkidul,-7.9667,110.6026,Pemkab Gunungkidul,,2026-12-02,verified
+space-gk-002,Embung Nglanggeran,public-space,Embung & Ruang Terbuka Publik,"Nglanggeran, Patuk, Gunungkidul",Gunungkidul,-7.8397,110.5483,Pemkab Gunungkidul,,2026-12-02,verified
+space-gk-003,Kawasan Pantai Baron,public-space,Ruang Terbuka Publik Pesisir,"Kemadang, Tanjungsari, Gunungkidul",Gunungkidul,-8.130833,110.547778,Pemkab Gunungkidul,,2026-12-02,verified

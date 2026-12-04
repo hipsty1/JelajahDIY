@@ -1,36 +1,89 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Jelajah DIY
 
-## Getting Started
+Jelajah DIY adalah aplikasi web *Location-Based Service* (LBS) untuk menjelajahi fasilitas publik di **Daerah Istimewa Yogyakarta (DIY)**. Seluruh data fasilitas disimpan secara ringan dalam satu berkas CSV (`public/data/facilities.csv`) dan dapat dikelola langsung melalui menu **Admin** pada antarmuka peta tanpa memerlukan database eksternal.
 
-First, run the development server:
+## Fitur Utama
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Peta Interaktif Mapbox**: Menampilkan titik fasilitas publik DIY berwarna menurut kategori (`Kesehatan`, `Transportasi`, `Ruang publik`) lengkap dengan popup dan kontrol navigasi.
+- **Database Berbasis CSV (`public/data/facilities.csv`)**: Berisi 52 fasilitas nyata terverifikasi di seluruh 5 kabupaten/kota DIY (`Kota Yogyakarta`, `Sleman`, `Bantul`, `Kulon Progo`, `Gunungkidul`) dengan parser RFC-4180 yang aman terhadap koma pada alamat.
+- **Mode Admin & CRUD Fasilitas**: Pengelola dapat masuk dari panel samping peta untuk menambah, mengedit, dan menghapus fasilitas langsung ke berkas CSV melalui Route Handler `/api/facilities` dengan sesi cookie `HttpOnly` bertanda tangan HMAC.
+- **Pencarian, Filter, & Pengurutan Jarak**: Pencarian nama fasilitas, filter kategori dan wilayah, penentuan titik awal via GPS atau klik manual di peta, serta pengurutan jarak garis lurus Haversine.
+- **Rute Perjalanan Mapbox Directions**: Mendukung moda berkendara, berjalan kaki, dan bersepeda lengkap dengan garis rute pada peta, jarak tempuh jalan, dan estimasi durasi.
+- **Analisis Persebaran (`/sebaran`) & Tentang Data (`/tentang-data`)**: Grafik donat komposisi kategori, diagram batang per wilayah, serta ringkasan kualitas & status verifikasi baris CSV secara dinamis.
+
+## Struktur Folder Utama
+
+```text
+public/
+  data/
+    facilities.csv            # database utama fasilitas publik DIY
+    README.md                 # dokumentasi skema CSV
+src/
+  app/
+    api/
+      admin/session/route.ts  # autentikasi sesi admin (cookie HttpOnly)
+      facilities/route.ts     # baca/tambah/ubah/hapus baris CSV
+    sebaran/page.tsx          # halaman statistik persebaran
+    tentang-data/page.tsx     # halaman transparansi & skema CSV
+    globals.css
+    layout.tsx
+    page.tsx                  # halaman utama peta
+  components/
+    FacilityAdminAccess.tsx
+    FacilityAdminForm.tsx
+    FacilityDetailPanel.tsx
+    MapView.tsx
+    data-information.tsx
+    distribution-dashboard.tsx
+    jelajah-workspace.tsx
+    search-sidebar.tsx
+    site-header.tsx
+  hooks/
+    useAdminSession.ts
+    useUserLocation.ts
+  lib/
+    server/
+      adminAuth.ts            # verifikasi kredensial & token HMAC
+      csvStore.ts             # operasi baca/tulis CSV berurutan (mutex)
+    distance.ts               # rumus Haversine & format jarak
+    facilities.ts             # parser, validator, & serializer CSV
+    facilityPresentation.ts   # konfigurasi terpusat warna & label kategori
+    facilityRepository.ts     # klien HTTP ke /api/facilities
+    facilityStatistics.ts     # filter & agregasi statistik
+    mapboxDirections.ts       # klien Mapbox Directions API
+  types/
+    facility.ts               # tipe, konstanta, & type-guard tunggal
+tests/
+  facility-logic.test.mjs     # pengujian otomatis berbasis node:test
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Konfigurasi & Menjalankan Lokal
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Salin `.env.example` ke `.env.local`, lalu isi public token Mapbox:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```dotenv
+NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN=pk.GANTI_DENGAN_PUBLIC_TOKEN_MAPBOX
+ADMIN_EMAIL=admin@jelajah-diy.id
+ADMIN_PASSWORD=admin123
+ADMIN_SESSION_SECRET=ubah-dengan-secret-acak
+```
 
-## Learn More
+> Seluruh kredensial rahasia (`NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, dan `ADMIN_SESSION_SECRET`) dibaca hanya dari `.env.local` yang diabaikan oleh `.gitignore` sehingga tidak ikut ter-*commit* ke repositori.
 
-To learn more about Next.js, take a look at the following resources:
+2. Jalankan server pengembangan:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm install
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Buka [http://localhost:3000](http://localhost:3000).
 
-## Deploy on Vercel
+## Pengujian & Pemeriksaan Kualitas
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm test
+npx tsc --noEmit
+npm run lint
+npm run build
+```
