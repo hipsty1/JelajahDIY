@@ -52,6 +52,7 @@ const {
 } = facilitiesModule;
 const csvStore = loadTypeScriptModule("src/lib/server/csvStore.ts", {
   "node:fs/promises": fsPromises,
+  "node:os": os,
   "node:path": path,
   "../facilities": facilitiesModule,
   "../../types/facility": facilityTypes,

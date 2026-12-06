@@ -140,10 +140,10 @@ export default function FacilityAdminAccess({
 
             {!configured ? (
               <p className="admin-configuration-note" role="status">
-                Kredensial admin belum diatur. Tambahkan{" "}
+                Kredensial admin belum diatur pada server ini. Tambahkan{" "}
                 <code>ADMIN_EMAIL</code>, <code>ADMIN_PASSWORD</code>, dan{" "}
-                <code>ADMIN_SESSION_SECRET</code> di berkas{" "}
-                <code>.env.local</code>.
+                <code>ADMIN_SESSION_SECRET</code> di Environment Variables
+                Vercel atau <code>.env.local</code>.
               </p>
             ) : (
               <form className="admin-login-form" onSubmit={handleLogin}>

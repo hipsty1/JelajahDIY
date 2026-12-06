@@ -1,4 +1,7 @@
-import type { FacilityDatasetReport } from "./facilities";
+import {
+  parseFacilitiesCsvWithReport,
+  type FacilityDatasetReport,
+} from "./facilities";
 import { isRecord, type Facility } from "../types/facility";
 
 async function requestJson<T>(
@@ -28,11 +31,24 @@ async function requestJson<T>(
 }
 
 export async function loadFacilitiesWithReport(): Promise<FacilityDatasetReport> {
-  return requestJson<FacilityDatasetReport>(
-    "/api/facilities",
-    { cache: "no-store" },
-    "Gagal memuat database CSV fasilitas",
-  );
+  try {
+    return await requestJson<FacilityDatasetReport>(
+      "/api/facilities",
+      { cache: "no-store" },
+      "Gagal memuat database CSV fasilitas",
+    );
+  } catch {
+    const response = await fetch("/data/facilities.csv", { cache: "no-store" });
+    if (!response.ok) {
+      throw new Error(
+        `Gagal memuat database CSV fasilitas (HTTP ${response.status}).`,
+      );
+    }
+    const csvText = await response.text();
+    const report = parseFacilitiesCsvWithReport(csvText);
+    report.facilities.sort((a, b) => a.name.localeCompare(b.name, "id"));
+    return report;
+  }
 }
 
 export async function loadFacilities(): Promise<Facility[]> {
