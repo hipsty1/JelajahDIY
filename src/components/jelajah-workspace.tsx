@@ -312,6 +312,9 @@ export default function JelajahWorkspace() {
           clearRoute();
           setChoosingOrigin(true);
           clearLocation();
+          if (typeof window !== "undefined" && window.innerWidth <= 760) {
+            setSheetExpanded(false);
+          }
         }}
         onClearLocation={() => {
           clearRoute();
@@ -323,7 +326,12 @@ export default function JelajahWorkspace() {
           clearRoute();
           setSelectedFacilityId(null);
         }}
-        onCenterFacility={() => setCenterRequestId((current) => current + 1)}
+        onCenterFacility={() => {
+          if (typeof window !== "undefined" && window.innerWidth <= 760) {
+            setSheetExpanded(false);
+          }
+          setCenterRequestId((current) => current + 1);
+        }}
         originAvailable={location !== null}
         route={route?.facilityId === visibleSelectedFacilityId ? route : null}
         routeLoading={routeLoading}
@@ -336,6 +344,7 @@ export default function JelajahWorkspace() {
         onShowRoute={handleShowRoute}
         sheetExpanded={sheetExpanded}
         onToggleSheet={() => setSheetExpanded((expanded) => !expanded)}
+        onSetSheetExpanded={setSheetExpanded}
         adminAccess={{
           configured: adminSession.configured,
           sessionError: adminSession.sessionError,
@@ -362,11 +371,17 @@ export default function JelajahWorkspace() {
         centerRequestId={centerRequestId}
         origin={location}
         choosingOrigin={choosingOrigin}
+        sheetExpanded={sheetExpanded}
+        onCancelChoosingOrigin={() => {
+          setChoosingOrigin(false);
+          setSheetExpanded(true);
+        }}
         onSelectOrigin={(latitude, longitude) => {
           clearRoute();
           setManualLocation(latitude, longitude);
           setChoosingOrigin(false);
           setSelectedFacilityId(null);
+          setSheetExpanded(true);
         }}
         onSelectFacility={handleSelectFacility}
         route={route?.facilityId === visibleSelectedFacilityId ? route : null}

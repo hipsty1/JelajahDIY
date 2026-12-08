@@ -36,6 +36,8 @@ interface MapViewProps {
   centerRequestId: number;
   origin: UserLocation | null;
   choosingOrigin: boolean;
+  sheetExpanded?: boolean;
+  onCancelChoosingOrigin?: () => void;
   onSelectOrigin: (latitude: number, longitude: number) => void;
   onSelectFacility: (facility: Facility) => void;
 }
@@ -66,6 +68,8 @@ export default function MapView({
   centerRequestId,
   origin,
   choosingOrigin,
+  sheetExpanded = true,
+  onCancelChoosingOrigin,
   onSelectOrigin,
   onSelectFacility,
 }: MapViewProps) {
@@ -76,6 +80,7 @@ export default function MapView({
   const facilitiesRef = useRef(facilities);
   const routeRef = useRef(route);
   const selectedRef = useRef(selectedFacilityId);
+  const sheetExpandedRef = useRef(sheetExpanded);
   const prevCenterRequestRef = useRef(centerRequestId);
   const onSelectRef = useRef(onSelectFacility);
   const originRef = useRef(origin);
@@ -140,8 +145,17 @@ export default function MapView({
       for (const coordinate of coordinates.slice(1)) {
         bounds.extend([coordinate[0], coordinate[1]]);
       }
+      const isMobile =
+        typeof window !== "undefined" && window.innerWidth <= 760;
       map.fitBounds(bounds, {
-        padding: 64,
+        padding: isMobile
+          ? {
+              top: 56,
+              bottom: sheetExpandedRef.current ? 260 : 96,
+              left: 32,
+              right: 32,
+            }
+          : 64,
         maxZoom: 15.5,
         duration: 700,
         essential: true,
@@ -180,6 +194,10 @@ export default function MapView({
   }, [applyRoute, route]);
 
   useEffect(() => {
+    sheetExpandedRef.current = sheetExpanded;
+  }, [sheetExpanded]);
+
+  useEffect(() => {
     selectedRef.current = selectedFacilityId;
     const map = mapRef.current;
     if (map?.getLayer(layerId)) {
@@ -211,11 +229,16 @@ export default function MapView({
         : Math.max(map.getZoom(), 15.5);
       const isMobile =
         typeof window !== "undefined" && window.innerWidth <= 760;
+      const mobileBottomPadding = isExplicitCenterRequest
+        ? 92
+        : sheetExpandedRef.current
+          ? 250
+          : 92;
       map.flyTo({
         center: [selectedFacility.longitude, selectedFacility.latitude],
         zoom: targetZoom,
         padding: isMobile
-          ? { top: 32, bottom: 200, left: 24, right: 24 }
+          ? { top: 44, bottom: mobileBottomPadding, left: 24, right: 24 }
           : { top: 40, bottom: 40, left: 40, right: 40 },
         duration: 750,
         essential: true,
@@ -470,7 +493,16 @@ export default function MapView({
       )}
       {choosingOrigin && token && !mapError && (
         <div className="origin-selection-banner" role="status">
-          Klik peta untuk menentukan titik awal
+          <span>Ketuk peta untuk menentukan titik awal</span>
+          {onCancelChoosingOrigin && (
+            <button
+              className="origin-banner-cancel"
+              type="button"
+              onClick={onCancelChoosingOrigin}
+            >
+              Batal
+            </button>
+          )}
         </div>
       )}
       {mapError && (

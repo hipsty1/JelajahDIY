@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef, type TouchEvent } from "react";
 import { formatDistance } from "@/lib/distance";
 import { facilityCategoryPresentation } from "@/lib/facilityPresentation";
 import {
@@ -220,6 +221,7 @@ interface SearchSidebarProps {
   onCenterFacility: () => void;
   sheetExpanded: boolean;
   onToggleSheet: () => void;
+  onSetSheetExpanded: (expanded: boolean) => void;
   adminAccess: FacilityAdminAccessProps;
   adminActionError: string | null;
   onEditFacility: (facility: Facility) => void;
@@ -258,46 +260,84 @@ export default function SearchSidebar({
   onCenterFacility,
   sheetExpanded,
   onToggleSheet,
+  onSetSheetExpanded,
   adminAccess,
   adminActionError,
   onEditFacility,
   onDeleteFacility,
 }: SearchSidebarProps) {
+  const touchStartYRef = useRef<number | null>(null);
   const hasActiveFilters =
     query.trim().length > 0 || category !== "all" || district !== "all";
+
+  const handleTouchStart = (event: TouchEvent<HTMLElement>) => {
+    touchStartYRef.current = event.touches[0]?.clientY ?? null;
+  };
+
+  const handleTouchEnd = (event: TouchEvent<HTMLElement>) => {
+    if (touchStartYRef.current === null) {
+      return;
+    }
+    const endY = event.changedTouches[0]?.clientY;
+    if (typeof endY === "number") {
+      const deltaY = endY - touchStartYRef.current;
+      if (deltaY < -28) {
+        onSetSheetExpanded(true);
+      } else if (deltaY > 28) {
+        onSetSheetExpanded(false);
+      }
+    }
+    touchStartYRef.current = null;
+  };
 
   return (
     <aside
       className={`sidebar${sheetExpanded ? " sidebar-expanded" : " sidebar-collapsed"}`}
       aria-label="Pencarian dan daftar fasilitas"
     >
-      <button
-        className="sheet-handle"
-        type="button"
-        onClick={onToggleSheet}
-        aria-expanded={sheetExpanded}
-        aria-label={sheetExpanded ? "Lipat panel hasil" : "Buka panel hasil"}
+      <div
+        className="mobile-sheet-header"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
       >
-        <span />
-      </button>
+        <button
+          className="sheet-handle"
+          type="button"
+          onClick={onToggleSheet}
+          aria-expanded={sheetExpanded}
+          aria-label={sheetExpanded ? "Lipat panel hasil" : "Buka panel hasil"}
+        >
+          <span />
+        </button>
+        <div className="sidebar-heading">
+          <div>
+            <p className="eyebrow">Jelajahi sekitar</p>
+            <h1 className="sidebar-title">Temukan fasilitas</h1>
+          </div>
+          <div className="sidebar-heading-meta">
+            <button
+              className="mobile-sheet-toggle"
+              type="button"
+              onClick={onToggleSheet}
+              aria-expanded={sheetExpanded}
+            >
+              {sheetExpanded ? "Lihat Peta" : "Buka Daftar"}
+            </button>
+            <span
+              className="result-count"
+              aria-label={`${facilities.length} hasil`}
+            >
+              {loading ? "…" : facilities.length}
+            </span>
+          </div>
+        </div>
+      </div>
       <FacilityAdminAccess {...adminAccess} />
       {adminActionError && (
         <p className="admin-access-error admin-list-error" role="alert">
           {adminActionError}
         </p>
       )}
-      <div className="sidebar-heading">
-        <div>
-          <p className="eyebrow">Jelajahi sekitar</p>
-          <h1 className="sidebar-title">Temukan fasilitas</h1>
-        </div>
-        <span
-          className="result-count"
-          aria-label={`${facilities.length} hasil`}
-        >
-          {loading ? "…" : facilities.length}
-        </span>
-      </div>
 
       <label className="search-field">
         <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
